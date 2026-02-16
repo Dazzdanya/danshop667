@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>DaniyalShop</title>
+<style>
+
+footer {
+  background:#000000;   /* цвет фона футера */
+  color:white;          /* цвет текста */
+  padding:40px 20px;
+  margin-top:40px;
+}
+
+.footer-container {
+  display:flex;
+  flex-wrap:wrap;       /* чтобы секции переносились на маленьких экранах */
+  justify-content:space-between;
+  gap:20px;
+}
+
+.footer-section h3 {
+  margin-bottom:15px;
+  color:#929292;        /* цвет заголовков */
+}
+
+.footer-section p, .footer-section a {
+  margin-bottom:10px;
+  color:white;          /* цвет текста ссылок */
+  text-decoration:none; /* убираем подчеркивание */
+}
+
+.footer-section a:hover {
+  color:#818181;        /* цвет при наведении на ссылку */
+}
+
+.footer-bottom {
+  text-align:center;
+  margin-top:30px;
+  font-size:0.9rem;
+  opacity:0.8;
+}
+
+/* Базовые стили */
+* { box-sizing: border-box; margin:0; padding:0; font-family:'Roboto', sans-serif; }
+body {
+  background: url('https://www.binn.ru/wp-content/uploads/Snimok-ekrana-2021-06-01-v-20.20.09-1024x658.png') no-repeat center center fixed;
+  background-size: cover;
+  padding:20px;
+}
+
+header { display:flex; justify-content:space-between; align-items:center; margin-bottom:30px; }
+header h1 { color:#ffffff; font-size:2rem; }
+
+.cart { position:relative; cursor:pointer; font-size:1.2rem; }
+.cart-count { position:absolute; top:-10px; right:-10px; background:#000000; color:rgb(255, 255, 255); border-radius:50%; width:20px; height:20px; text-align:center; line-height:20px; font-size:0.8rem; transition: transform 0.3s; }
+.cart-dropdown { position:absolute; right:0; top:40px; background:white; border-radius:10px; box-shadow:0 5px 15px rgba(0,0,0,0.2); padding:15px; width:250px; display:none; z-index:100; }
+.cart-dropdown.active { display:block; }
+.cart-dropdown h3 { margin-bottom:10px; }
+.cart-items { list-style:none; max-height:200px; overflow-y:auto; margin-bottom:10px; }
+.cart-items li { margin-bottom:5px; }
+.cart-total { font-weight:bold; }
+
+/* Сетка товаров */
+.products { display:grid; grid-template-columns:repeat(auto-fit, minmax(250px,1fr)); gap:20px; }
+
+.product { background:rgb(168, 168, 168); border-radius:12px; overflow:hidden; box-shadow:0 5px 15px rgba(255, 255, 255, 0.832); transition:transform 0.3s; }
+.product:hover { transform:translateY(-10px); }
+
+.product img { width:100%; height:200px; object-fit:cover; transition:transform 0.5s; }
+.product:hover img { transform:scale(1.1); }
+
+.product-info { padding:15px; }
+.product-info h3 { color:#ffffff; margin-bottom:10px; }
+.product-info p { font-size:0.9rem; margin-bottom:10px; height:40px; overflow:hidden; }
+.product-info button { background:#000000; color:rgb(255, 255, 255); border:none; padding:10px 15px; border-radius:5px; cursor:pointer; margin-right:5px; transition:background 0.3s; }
+.product-info button:hover { background:#545454; }
+
+/* Модальное окно */
+.modal { position:fixed; top:0; left:0; width:100%; height:100%; background:rgba(0,0,0,0.6); display:flex; justify-content:center; align-items:center; opacity:0; pointer-events:none; transition:opacity 0.3s; }
+.modal.active { opacity:1; pointer-events:auto; }
+.modal-content { background:rgb(255, 255, 255); padding:30px; border-radius:10px; max-width:500px; text-align:center; position:relative; animation:popIn 0.3s ease; }
+@keyframes popIn { 0% { transform:scale(0.5); opacity:0; } 100% { transform:scale(1); opacity:1; } }
+.modal-content img { width:100%; height:250px; object-fit:cover; margin-bottom:20px; border-radius:10px; }
+.close { position:absolute; top:10px; right:15px; cursor:pointer; font-size:1.5rem; font-weight:bold; color:#000000; }
+
+/* Анимация кнопки корзины */
+.cart.animate { transform:scale(1.3); transition:transform 0.3s; }
+</style>
+</head>
+<body>
+
+<header>
+  <h1>DaniyalShop</h1>
+  <div class="cart">
+    🛒 <span class="cart-count">0</span>
+    <div class="cart-dropdown">
+      <h3>Корзина</h3>
+      <ul class="cart-items"></ul>
+      <p class="cart-total">Итого: 0 ₽</p>
+    </div>
+  </div>
+</header>
+
+<div class="products">
+  <!-- Товары -->
+  <div class="product" data-name="Даниял с мышкой" data-price="10000000" data-desc="Это я с мышкой">
+    <img src="myshka.jpg" alt="Товар 1">
+    <div class="product-info">
+      <h3>Даниял с мышкой</h3>
+      <p>Это я с мышкой</p>
+      <button class="details-btn">Подробнее</button>
+      <button class="add-cart">В корзину</button>
+    </div>
+  </div>
+
+  <div class="product" data-name="Даниял обчный" data-price="9999999" data-desc="Это я обычный">
+    <img src="obych.jpg" alt="Товар 2">
+    <div class="product-info">
+      <h3>Даниял обычный</h3>
+      <p>Это я обычный</p>
+      <button class="details-btn">Подробнее</button>
+      <button class="add-cart">В корзину</button>
+    </div>
+  </div>
+
+  <div class="product" data-name="Даниял красивый" data-price="7777777777" data-desc="Это я красивый">
+    <img src="krasiv.jpg" alt="Товар 3">
+    <div class="product-info">
+      <h3>Даниял красивый</h3>
+      <p>Это я красивый</p>
+      <button class="details-btn">Подробнее</button>
+      <button class="add-cart">В корзину</button>
+    </div>
+  </div>
+
+  <div class="product" data-name="Даниял играет" data-price="666666666" data-desc="Это я играю">
+    <img src="igraet.jpg" alt="Товар 4">
+    <div class="product-info">
+      <h3>Даниял играет</h3>
+      <p>Это я играю</p>
+      <button class="details-btn">Подробнее</button>
+      <button class="add-cart">В корзину</button>
+    </div>
+  </div>
+
+  <div class="product" data-name="Даниял какой то" data-price="1" data-desc="Это я какой то">
+    <img src="kakoyto.jpg" alt="Товар 5">
+    <div class="product-info">
+      <h3>Даниял какой то</h3>
+      <p>Это я какой то</p>
+      <button class="details-btn">Подробнее</button>
+      <button class="add-cart">В корзину</button>
+    </div>
+  </div>
+</div>
+
+<!-- Модальное окно -->
+<div class="modal" id="modal">
+  <div class="modal-content">
+    <span class="close">&times;</span>
+    <img src="" alt="Товар" id="modal-img">
+    <h2 id="modal-name"></h2>
+    <p id="modal-desc"></p>
+    <p id="modal-price" style="font-weight:bold;"></p>
+  </div>
+</div>
+
+<script>
+// Корзина
+let cartCount = 0;
+let cartTotal = 0;
+
+const cartIcon = document.querySelector('.cart');
+const cartCountEl = document.querySelector('.cart-count');
+const cartDropdown = document.querySelector('.cart-dropdown');
+const cartItemsEl = document.querySelector('.cart-items');
+const cartTotalEl = document.querySelector('.cart-total');
+
+document.querySelectorAll('.add-cart').forEach(btn=>{
+  btn.addEventListener('click', e=>{
+    const product = e.target.closest('.product');
+    const name = product.dataset.name;
+    const price = parseInt(product.dataset.price);
+    cartItemsEl.innerHTML += `<li>${name} - ${price} ₸</li>`;
+    cartCount++;
+    cartTotal += price;
+    cartCountEl.textContent = cartCount;
+    cartTotalEl.textContent = `Итого: ${cartTotal} ₸`;
+    cartIcon.classList.add('animate');
+    setTimeout(()=>cartIcon.classList.remove('animate'),300);
+  });
+});
+
+// Выпадение корзины
+cartIcon.addEventListener('click', ()=>{
+  cartDropdown.classList.toggle('active');
+});
+
+// Модальное окно
+const modal = document.getElementById('modal');
+const modalImg = document.getElementById('modal-img');
+const modalName = document.getElementById('modal-name');
+const modalDesc = document.getElementById('modal-desc');
+const modalPrice = document.getElementById('modal-price');
+const closeModal = document.querySelector('.close');
+
+document.querySelectorAll('.details-btn').forEach(btn=>{
+  btn.addEventListener('click', e=>{
+    const product = e.target.closest('.product');
+    modalImg.src = product.querySelector('img').src;
+    modalName.textContent = product.dataset.name;
+    modalDesc.textContent = product.dataset.desc;
+    modalPrice.textContent = `Цена: ${product.dataset.price} ₸`;
+    modal.classList.add('active');
+  });
+});
+
+closeModal.addEventListener('click', ()=>modal.classList.remove('active'));
+modal.addEventListener('click', e=>{ if(e.target===modal) modal.classList.remove('active'); });
+
+</script>
+<footer>
+  <div class="footer-container">
+    <div class="footer-section">
+      <h3>Контакты</h3>
+      <p>Телефон: +7 777 667 77 77</p>
+      <p>Email: daniyal.amirov2281@gmail.com</p>
+      <p>Адрес: г. Алматы, ул. Геодезическая 12</p>
+    </div>
+    <div class="footer-section">
+      <h3>Информация</h3>
+      <p>10 лвл фейсита</p>
+      <p>Все честно</p>
+      <p>Политика конфиденциальности</p>
+    </div>
+    <div class="footer-section">
+      <h3>Соц.сети</h3>
+      <p><a href="https://www.instagram.com/medoed_ezje?igsh=MWlwbDhkaDFjdDJidg%3D%3D&utm_source=qr">Instagram</a></p>
+      <p><a href="https://www.tiktok.com/@danyaezje?_r=1&_t=ZS-93xECpJgX0H">TikTok</a></p>
+      <p><a href="@medoedashalet">Telegram</a></p>
+    </div>
+  </div>
+  <p class="footer-bottom">© 2026 DaniyalShop. Все права защищены.</p>
+</footer>
+</body>
+</html>
